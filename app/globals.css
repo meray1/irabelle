@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-gradient: radial-gradient(
+      ellipse at top,
+      #FFE3EC 0%,
+      #FFF7F2 50%,
+      #FFEFE6 100%
+    );
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-gradient);
+  color: #5C2238;
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Decorative noise overlay for a slightly textured feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.85  0 0 0 0 0.9  0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.5;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+/* Selection style */
+::selection {
+  background: #FFB6C7;
+  color: #5C2238;
+}
+
+/* Custom scrollbar for time-slot row */
+.time-row::-webkit-scrollbar { height: 6px; }
+.time-row::-webkit-scrollbar-track { background: transparent; }
+.time-row::-webkit-scrollbar-thumb { background: #FFB6C7; border-radius: 9999px; }
+
+/* Disable iOS callout/selection on the dodgy button */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
